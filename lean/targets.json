@@ -24,6 +24,30 @@
           "value": "每个一致下降集合的每个闭类的平稳有效上升频率都严格小于 $\\log_3 2$。第 7.10 问考察随二进制模数的指数变化，这些频率能否任意逼近该阈值。表 5.3 给出的模 16 最大频率为 $73/174$。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero residue uses representative M. Exponent one, empty up sets, length-one cycles and singleton closed classes when admissible are handled by the corresponding definitions.",
+        "correspondence": {
+          "conclusion": "Assert an IsLUB at Real.log 2 / Real.log 3. Upper-bound membership and minimality together express the supremum asked for in the paper.",
+          "correspondence": "The two distinct graph successors have real transition probability one half each. A stationary witness yields the unique closed-class mass used in Definition 5.8.",
+          "definitions": "Definition 1.1 and Definitions 5.3, 5.8 and 5.10 supply the two ceiling steps, dyadic graph, closed-class frequency and strict uniform-descent condition.",
+          "hypotheses": "Use every positive dyadic exponent and up-residue subset passing the strict cycle test on the entire graph. Include each nonempty closed communicating class.",
+          "reviewer": "site-review-LY0HCizbzQkkeRpaOMq3Q46cctA0ogDyBVTWCMD0PYU",
+          "scope": "The target covers the extremal question in 7.10. The adjacent orbit and decidability questions of 7.9 and the modification-density questions of 7.12 have separate conclusions.",
+          "source_statement": "ArXiv v2 §7 Question 7.10, p. 33, asks for the supremum. The paragraph before Table 5.3, p. 26, asks the equivalent threshold-approximation question."
+        },
+        "dependencies": "Finite irreducible-chain existence and uniqueness identify the weights. Decomposition of closed walks justifies the simple-cycle reduction, and the paper separately establishes the strict upper bound.",
+        "domains": "The positive-integer map is sampled at positive representatives. Fin (2 ^ k) is the residue domain, Finset represents both residue subsets, and ℝ carries the stationary weights and supremum.",
+        "evidence": {
+          "audit_sha256": "495ed36b1528cfb1db9f9d49d008a895ee8e3d47ab55f548f6e347898cfe28f5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "997c3a1994f8bf46a6faf0c4d349d69b3bd60479434b80716c460a24d74729f1"
+        },
+        "nonvacuity": "For k = 1 and the empty up set, both residues are successors from each vertex. The full graph is one closed class with uniform stationary distribution and frequency zero.",
+        "preparer": "site-publication-7014da01c219e1dce16ba8fb008ee380e2107dc2",
+        "reviewer": "site-review-LY0HCizbzQkkeRpaOMq3Q46cctA0ogDyBVTWCMD0PYU",
+        "source_sha256": "cb7a705a10864eb76c89cea34961ca306b2212e486798bfef72f97c9333b3fc8",
+        "target_digest": "dc2b9ae5616b16effdc5d038aafd40db2cac0d9699299c7ace808b0d88a67733"
+      },
       "source": {
         "authors": [
           "Oleg Vasilyev"
@@ -34,7 +58,7 @@
         "revision": "7014da01c219e1dce16ba8fb008ee380e2107dc2",
         "sha256": "cb7a705a10864eb76c89cea34961ca306b2212e486798bfef72f97c9333b3fc8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dc2b9ae5616b16effdc5d038aafd40db2cac0d9699299c7ace808b0d88a67733"
     }
   }
