@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain contains residue zero and allows the empty up set. The exponent condition excludes the modulus-one graph.",
+      "clause": "dyadic_domain",
+      "conclusion": "The admissible-frequency set includes all frequencies produced by those dyadic choices and their eligible closed classes.",
+      "definitions": "Fin (2 ^ k) lists one representative per congruence class. Every finite subset represents its periodic inverse image in the positive integers.",
+      "dependencies": "The finite standard representative set corresponds to the residue classes in Definition 5.3 by reduction modulo M.",
+      "hypotheses": "The condition 1 ≤ k starts at modulus two and allows all higher powers of two, including nonminimal periods.",
+      "nonvacuity": "The empty up set at exponent one is an admissible choice, witnessed by the two-residue closed class with uniform mass.",
+      "quantifiers": "Admissible membership ranges over every natural k with 1 ≤ k and every up-residue subset S at that modulus.",
+      "scope_and_credit": "Vasilyev fixes the dyadic setting in Definition 5.3 and ranges across uniformly descending periodic sets in Question 7.10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An even input to the ceiling of n/2 gives its exact half, and an odd input to the ceiling rounds up to the next integer.",
+      "clause": "ceiling_steps",
+      "conclusion": "The branch in S gives the ceiling of three halves and the complementary branch gives the ceiling of one half.",
+      "definitions": "Natural division of 3x+1 or x+1 by two gives the corresponding ceiling because the numerator before rounding is integral.",
+      "dependencies": "The residue function uses a positive power of two, and the graph passes a positive representative to step.",
+      "hypotheses": "The membership test is on the residue of x in the up set, matching the periodic lift of the chosen residue subset.",
+      "nonvacuity": "At k = 1 with the empty up set, representative one maps to one by the down branch, so step is defined within the positive integers.",
+      "quantifiers": "The ceiling formula applies to each positive integer and branches according to its single well-defined residue.",
+      "scope_and_credit": "The map and both step sizes come from Vasilyev Definition 1.1, with periodic membership as in Definition 5.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At modulus two the half-modulus shift exchanges the two residues. For all k ≥ 1 the shift M/2 is nonzero modulo M.",
+      "clause": "successors",
+      "conclusion": "The disjunction computes the first successor and the first successor shifted by M/2 and reduced modulo M.",
+      "definitions": "The representative sends residue zero to M and each other residue to its value. The first destination is the residue of step at that representative.",
+      "dependencies": "The transition and reachability definitions use this same edge relation for both successors, preserving the directed graph.",
+      "hypotheses": "The exponent restriction makes M positive and even, so the half-modulus shift is defined as the integer M/2.",
+      "nonvacuity": "Every vertex has two outgoing edges in the allowed graphs. In particular, both destinations occur at each vertex for k = 1.",
+      "quantifiers": "For every residue r, the edge relation allows exactly the two destinations computed from the representative of r.",
+      "scope_and_credit": "Definition 5.3 on p. 21 specifies positive representatives and the half-modulus shift used to obtain the second edge.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 there are exactly two destinations and both carry weight one half, including the self-loop where present.",
+      "clause": "transition",
+      "conclusion": "The resulting kernel is the fair two-successor residue walk. Its incoming weights enter the stationary equation.",
+      "definitions": "Transition probability is 1/2 in ℝ for an edge and 0 for an ordered pair with no edge.",
+      "dependencies": "This kernel uses the directed Edge disjunction and the positivity restriction from admissibleFrequencies.",
+      "hypotheses": "For k ≥ 1 the two edge destinations differ, making the sum of the row probabilities equal to one.",
+      "nonvacuity": "There is a stochastic transition row for every residue, and k = 1 with empty S gives a uniform stationary example.",
+      "quantifiers": "The transition definition covers each ordered pair of residues and each allowed choice of the up set.",
+      "scope_and_credit": "The fair residue walk is the chain of Definition 5.3. The independent random choice of an up set in 7.8 is a separate model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length one permits self-loops. The endpoint is excluded from the count, and sequence values beyond length are unrestricted.",
+      "clause": "uniform_descent",
+      "conclusion": "The up count a must satisfy the strict integer inequality 3^a < 2^length, equivalent to a cycle multiplier below one.",
+      "definitions": "The filtered range counts indices from zero up to but excluding length whose vertices belong to the set S.",
+      "dependencies": "A nonempty closed walk decomposes into simple cycles, with multiplicative cycle factors combining to preserve strict contraction.",
+      "hypotheses": "The cycle test runs in the full graph, including cycles outside the closed class used for a given frequency.",
+      "nonvacuity": "The empty up set passes the cycle test since each positive-length cycle has up count zero and 1 < 2^length.",
+      "quantifiers": "The condition holds for every positive length and every vertex sequence with closure, pairwise distinct initial vertices and successive edges.",
+      "scope_and_credit": "Definition 5.10 supplies the whole-graph criterion. The paper immediately explains the reduction to testing simple cycles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reflexive reachability allows zero steps for identical endpoints. The nonempty condition excludes the empty vertex set.",
+      "clause": "closed_class",
+      "conclusion": "Each eligible C is a closed communicating class for the fair residue chain and can be used for its stationary frequency.",
+      "definitions": "Strong connectivity is expressed by paths between all ordered pairs in C. Closure ensures that those paths stay in C.",
+      "dependencies": "Reachability uses the directed edge relation and class closure. Together they give the finite irreducible chain on C.",
+      "hypotheses": "Every edge from a vertex in C has its destination in C, with both successors included in this requirement.",
+      "nonvacuity": "At k = 1 the two vertices form a closed class since the two destinations from each vertex are both residues.",
+      "quantifiers": "Admissible membership ranges over every C meeting nonemptiness, closure under edges and all-pairs reachability.",
+      "scope_and_credit": "The closed-class definition is from Definition 5.8 on p. 23, and 7.10 ranges over the resulting class frequencies.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For s outside C the incoming sum from C vanishes by closure. Hence the global equation holds there as well.",
+      "clause": "stationary_mass",
+      "conclusion": "Finite-chain existence and uniqueness identify the witnesses with the zero extension of the distribution μ_C used in the source.",
+      "definitions": "Stationary weights are nonnegative, zero outside C, of total mass one on C, and equal to their incoming probability-weighted mass.",
+      "dependencies": "The equation uses μ(r) times the probability from r to s. Finite irreducibility of the restricted chain ensures existence and uniqueness.",
+      "hypotheses": "The same closed class and transition kernel are used in the witness. Every edge from C stays inside it.",
+      "nonvacuity": "With k = 1 and S empty, assign each of the two residues mass one half. The two incoming contributions at each vertex sum to one half.",
+      "quantifiers": "The witness μ is real valued and nonnegative at every residue, with stationarity imposed at each s in C.",
+      "scope_and_credit": "Definition 5.8 gives the unique stationary distribution. The displayed equations specify its normalization and zero extension for Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty intersection contributes zero. Total stationary probability bounds the intersection mass by one.",
+      "clause": "frequency",
+      "conclusion": "The value p in the target is constrained to equal the stationary mass of C intersected with S.",
+      "definitions": "The frequency is the sum of the stationary weights over exactly the residues belonging to both the chosen class and the up set.",
+      "dependencies": "Identification with the source frequency uses uniqueness of the stationary probability distribution on the closed class.",
+      "hypotheses": "The witness satisfies the stationary equations for the same C and S, so the intersection uses the same chain as the weights.",
+      "nonvacuity": "The empty up set produces frequency zero from the two-residue closed class at exponent one.",
+      "quantifiers": "For each admissible triple k, S, C and its stationary witness μ, the construction returns one real-valued frequency.",
+      "scope_and_credit": "Definition 5.8 defines this effective up-frequency, which is the quantity optimized in Question 7.10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source strict inequality for each frequency leaves room for a least upper bound that is never attained by an individual class.",
+      "clause": "least_upper_bound",
+      "conclusion": "IsLUB asks for both boundedness above by the threshold and minimality among upper bounds. It permits the supremum to be unattained.",
+      "definitions": "The real threshold is the ratio of natural logarithms log 2 and log 3, which equals the logarithm of 2 to base 3.",
+      "dependencies": "The source proves the upper-bound direction on p. 25. Minimality still requires finding a frequency within every positive tolerance of the threshold.",
+      "hypotheses": "The quantified frequency set uses all positive dyadic exponents, globally uniformly descending up sets and their closed-class stationary weights.",
+      "nonvacuity": "The admissible set contains zero at modulus two and is bounded above by one via probability normalization.",
+      "quantifiers": "The least-upper-bound assertion ranges over all admissible frequencies, over all upper bounds, and hence over arbitrary positive tolerances in its sharpness form.",
+      "scope_and_credit": "Vasilyev asks the full question in 7.10 on p. 33 and in §5.4 on p. 26. The finite maxima cover the tabulated moduli.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "997c3a1994f8bf46a6faf0c4d349d69b3bd60479434b80716c460a24d74729f1",
+  "repository": "lean4human/L4H-20261210-142432-F09D-VasilyevUniformDescentClosedClassSupremumQuestion710",
+  "reviewer_operation": "site-review-LY0HCizbzQkkeRpaOMq3Q46cctA0ogDyBVTWCMD0PYU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen intervals cover the dyadic residue domain, the two ceiling steps and their positive representatives, the graph and fair transition rows, the strict cycle test throughout the graph, each closed class and its stationary measure, and the least-upper-bound question for the resulting intersection masses. These agree with Definitions 1.1, 5.3, 5.8, and 5.10 and with both formulations in arXiv v2. Vasilyev’s strict closed-class upper bound and exact finite-modulus computations remain partial results for the supremum question.",
+  "source_digest": "cb7a705a10864eb76c89cea34961ca306b2212e486798bfef72f97c9333b3fc8",
+  "target_id": "proposition"
+}
